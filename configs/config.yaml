@@ -1,0 +1,41 @@
+data:
+  label_col: class
+  points: 200
+  dt: 0.1
+  exclude_cols: []
+  seq_noise: 0.03
+  phy_noise: 0.02
+
+model:
+  seq_in_ch: 3
+  n_features: 22
+  n_classes: 4
+  cnn_branch_ch: 8
+  rnn_hidden: 24
+  phy_hidden: 48
+  phy_embed: 32
+  fusion_dim: 32
+  head_hidden: 32
+  dropout: 0.25
+  phy_mod_drop: 0.20
+  seq_mod_drop: 0.10
+
+train:
+  epochs: 140
+  patience: 22
+  batch_size: 16
+  lr: 0.0012
+  weight_decay: 0.001
+  label_smoothing: 0.05
+  aux_seq_weight: 0.45
+  aux_phy_weight: 0.20
+  grad_clip: 1.0
+  class_weighted: true
+  seed: 42
+  threads: 4
+
+eval:
+  outer_folds: 5
+  inner_folds: 5
+  split_seed: 42
+  bootstrap_n: 2000
